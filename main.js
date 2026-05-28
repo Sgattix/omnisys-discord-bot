@@ -36,7 +36,7 @@ setInterval(function(){
      })
 }, 1000 * 5)
 
-Client.login('ODc1MzIzMDk0NjY1OTUzMzMw.YRT2KA.GcZVPMXJffO2yWzXhZdWaMxQLJU');
+Client.login("");
 Client.on('ready', () => {
     setTimeout(function(){ 
         console.log("Omnisys pronto all'azione")
