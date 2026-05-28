@@ -1,0 +1,16 @@
+{
+  "name": "omnisys",
+  "version": "1.0.0",
+  "description": "Omnicraft's Server Discord Core",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Sgattix",
+  "license": "ISC",
+  "dependencies": {
+    "cjs": "^0.0.11",
+    "discord.js": "^13.0.1",
+    "loader": "^2.1.1"
+  }
+}
