@@ -1,0 +1,66 @@
+const ms = require('ms');
+module.exports = {
+    name: 'tempmute',
+    description: 'tempmuta un utente',
+    async execute(message, args) {
+        const Discord = require('discord.js')
+        const nopermsg = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setDescription(`Non hai il permesso per farlo!`)
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        if(!message.member.hasPermission('MANAGE_MESSAGES')) return message.channel.send({embed: nopermsg})
+        const nopermbot = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setDescription(`Devo avere \`MANAGE_ROLES\` per farlo!`)
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        if(!message.guild.me.hasPermission('MANAGE_ROLES')) return message.channel.send({embed: nopermbot})
+        const muteRole = message.guild.roles.cache.get('843603624167997476')
+        const memberRole = message.guild.roles.cache.get('843212897785085992')
+        const mentionedMember = message.mentions.members.first() || message.guild.members.cache.get(args[0])
+
+        let time = args[1]
+        let reason = args.slice(2).join(" ")
+        const mutedmsg = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setTitle(`Sei stato mutato in ${message.guild.name}`)
+        .addField(`Durata ${time}`, `Motivo ${reason}`)
+        .setTimestamp()
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        const notspecifiedmsg = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setDescription(`Devi inserire un membro da mutare con una durata di tempo. \`*tempmute @membro durata motivo \``)
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        if(!args[0]) return message.channel.send({embed: notspecifiedmsg})
+        const notheremsg = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setDescription(`L'utente specificato non è nel server`)
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        if(!mentionedMember) return message.channel.send({embed: notheremsg})
+        const msg1 = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setDescription(`Devi inserire un membro da mutare con una durata di tempo. \`*tempmute @membro durata motivo \``)
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        if(!time) return message.channel.send({embed: msg1})
+        const msg2 = new Discord.MessageEmbed()
+        .setColor("#FF0000")
+        .setThumbnail('https://cdn.discordapp.com/app-icons/875323094665953330/aac7b98dcb7aa96d93dfe2cb94ce3a41.png?size32')
+        .setDescription(`Devi inserire un membro da mutare con una durata di tempo. \`*tempmute @membro durata motivo \``)
+        .setFooter('Omnicraft © 2021 - mc.omnicraft.it')
+        if(!reason) reason = 'Nessun Motivo Specificato'
+
+        await mentionedMember.roles.add(muteRole.id).catch(err => console.log(err))
+        await mentionedMember.roles.remove(memberRole.id).catch(err => console.log(err))
+        await mentionedMember.send(mutedmsg).catch(err => console.log(err))
+
+        setTimeout(async function () {
+            await mentionedMember.roles.add(memberRole.id).catch(err => console.log(err))
+            await mentionedMember.roles.remove(muteRole.id).catch(err => console.log(err))
+            await mentionedMember.send(`Il tuo tempmute è scaduto in Omnicraft Network`).catch(err => console.log(err))
+        } ,ms(time))
+    }}
