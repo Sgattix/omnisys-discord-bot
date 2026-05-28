@@ -1,0 +1,20 @@
+{
+  "name": "omnisys-2.0",
+  "version": "2.0.0",
+  "description": "",
+  "main": "main.js",
+  "dev": "nodemon run main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Sgattix",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^13.3.0",
+    "fs": "^0.0.1-security",
+    "mongoose": "^6.0.12"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.14"
+  }
+}
