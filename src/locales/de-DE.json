@@ -1,0 +1,610 @@
+{
+	"blacklisted": "❌ Du stehst auf der Blacklist",
+	"bot": {
+		"missing_permissions": {
+			"description": "Discord Tickets erfordert die folgenden Berechtigungen: \n%s ",
+			"title": "⚠️"
+		},
+		"version": "[Discord Tickets] (%s) v%s von [eartharoid](%s)"
+	},
+	"collector_expires_in": "Läuft in %d Sekunden ab",
+	"command_execution_error": {
+		"description": "Ein unerwarteter Fehler ist aufgetreten.\nFrage bitte den Andministrator um Hilfe.",
+		"title": "⚠️"
+	},
+	"commands": {
+		"add": {
+			"description": "Füge einen Benutzer zum Ticket hinzu",
+			"name": "hinzufügen",
+			"options": {
+				"member": {
+					"description": "Das Mitglied, das dem Ticket hinzugefügt werden soll",
+					"name": "Mitglied"
+				},
+				"ticket": {
+					"description": "Das Ticket, zu dem das Mitglied hinzugefügt werden soll",
+					"name": "ticket"
+				}
+			},
+			"response": {
+				"added": {
+					"description": "%s wurde zu %s hinzugefügt.",
+					"title": "✅ Benutzer hinzugefügt"
+				},
+				"no_member": {
+					"description": "Bitte erwähne den Benutzer, den Du hinzufügen möchtest.",
+					"title": "❌ Unbekanntes Mitglied"
+				},
+				"no_permission": {
+					"description": "Du bist weder der Ersteller dieses Tickets, noch ein Support-Mitglied; Du kannst keine neuen Benutzer zu diesem Ticket hinzufügen.",
+					"title": "❌ Unzureichende Berechtigung"
+				},
+				"not_a_ticket": {
+					"description": "Bitte führe den Befehl im Ticket-Kanal aus, oder erwähne diesen.",
+					"title": "❌ Dies ist kein Ticket-Kanal"
+				}
+			}
+		},
+		"blacklist": {
+			"description": "Sieh dir die Blacklist an oder bearbeite sie",
+			"name": "blacklist",
+			"options": {
+				"add": {
+					"description": "Füge ein Mitglied oder eine Rolle der Blacklist hinzu",
+					"name": "hinzufügen",
+					"options": {
+						"member_or_role": {
+							"description": "Mitglied oder Rolle der Blacklist hinzufügen",
+							"name": "mitglied_oder_rolle"
+						}
+					}
+				},
+				"remove": {
+					"description": "Entferne einen Nutzer oder eine Rolle von der Blacklist",
+					"name": "entfernen",
+					"options": {
+						"member_or_role": {
+							"description": "Der Nutzer oder die Rolle zum Entfernen von der Blacklist",
+							"name": "mitglied_oder_rolle"
+						}
+					}
+				},
+				"show": {
+					"description": "Zeige die Nutzer und Rollen in der Blacklist",
+					"name": "zeigen"
+				}
+			},
+			"response": {
+				"empty_list": {
+					"description": "Es sind keine Mitglieder oder Rollen auf der Blacklist. Gebe `/blacklist add` ein, um ein Mitglied oder eine Rolle zur Blacklist hinzuzufügen.",
+					"title": "📃 Blockierte Benutzer und Rollen"
+				},
+				"illegal_action": {
+					"description": "%s ist ein Support-Mitglied und kann nicht blockiert werden.",
+					"title": "❌ Sie können kein Support-Mitglied blockieren"
+				},
+				"invalid": {
+					"description": "Dieses Mitglied oder diese Rolle können nicht von der Blacklist entfernt werden, weil sie nicht geblacklisted sind.",
+					"title": "❌ Fehler"
+				},
+				"list": {
+					"fields": {
+						"members": "Mitglieder",
+						"roles": "Rollen"
+					},
+					"title": "📃 Blockierte Benutzer und Rollen"
+				},
+				"member_added": {
+					"description": "<@%s> wurde blockiert. Er/Sie kann nicht mehr mit dem Bot interagieren.",
+					"title": "✅ Benutzer zur Blacklist hinzugefügt"
+				},
+				"member_removed": {
+					"description": "<@%s> wurde von der Blacklist entfernt. Er/Sie kann den Bot wieder verwenden.",
+					"title": "✅ Mitglieder von der Blacklist entfernt"
+				},
+				"role_added": {
+					"description": "<@&%s> wurde zur Blacklist hinzugefügt. Mitglieder mit dieser Rolle können nicht mehr mit dem Bot interagieren.",
+					"title": "✅ Rolle zur Blacklist hinzugefügt"
+				},
+				"role_removed": {
+					"description": "<@&%s> wurde von der Blacklist entfernt. Mitglieder mit dieser Rolle können den Bot wieder benutzen.",
+					"title": "✅ Rolle von der Blacklist entfernt"
+				}
+			}
+		},
+		"close": {
+			"description": "Schließe einen Ticket-Kanal",
+			"name": "schließen",
+			"options": {
+				"reason": {
+					"description": "Der Grund für die Schließung des Tickets",
+					"name": "grund"
+				},
+				"ticket": {
+					"description": "Das zu schließende Ticket, entweder die Nummer oder die Kanal-ID",
+					"name": "ticket"
+				},
+				"time": {
+					"description": "Schließe alle Tickets, die seit der angegebenen Zeit inaktiv sind",
+					"name": "zeit"
+				}
+			},
+			"response": {
+				"canceled": {
+					"description": "Du hast den Vorgang abgebrochen.",
+					"title": "🚫 Abgebrochen"
+				},
+				"closed": {
+					"description": "Das Ticket #%s wurde geschlossen.",
+					"title": "✅ Ticket geschlossen"
+				},
+				"closed_multiple": {
+					"description": [
+						"Das Ticket %d wurde geschlossen.",
+						"Die Tickets %d wurden geschlossen."
+					],
+					"title": [
+						"✅ Ticket geschlossen",
+						"✅ Tickets geschlossen"
+					]
+				},
+				"confirm": {
+					"buttons": {
+						"cancel": "Abbrechen",
+						"confirm": "Schließen"
+					},
+					"description": "Bitte bestätige Deine Entscheidung.",
+					"description_with_archive": "Das Ticket wird zum späteren Nachschlagen archiviert.",
+					"title": "❔ Sind Sie sicher?"
+				},
+				"confirm_multiple": {
+					"buttons": {
+						"cancel": "Abbruch",
+						"confirm": [
+							"%d Ticket schließen",
+							"%d Tickets schließen"
+						]
+					},
+					"description": [
+						"Du bist dabei, %d Ticket zu schließen.",
+						"Du bist dabei, %d Tickets zu schließen."
+					],
+					"title": "❔ Sind Sie sicher?"
+				},
+				"confirmation_timeout": {
+					"description": "Sie haben zu lange zum Bestätigen gebraucht.",
+					"title": "❌ Zu lange gewartet"
+				},
+				"invalid_time": {
+					"description": "Die eingegebene Zeit konnte nicht verarbeitet werden.",
+					"title": "❌ Ungültige Eingabe"
+				},
+				"no_permission": {
+					"description": "Du bist kein Teammitglied oder der Ticketersteller",
+					"title": "Unzureichende Rechte"
+				},
+				"no_tickets": {
+					"description": "Es gibt keine inaktiven Tickets für den ausgewählten Zeitraum.",
+					"title": "❌ Keine Tickets zum schließen"
+				},
+				"not_a_ticket": {
+					"description": "Bitte verwende diesen Befehl in einem Ticketkanal oder verwende das Ticket-Flag.\nGebe `/help close` ein, um weitere Informationen zu erhalten.",
+					"title": "❌ Das ist kein Ticket-Kanal"
+				},
+				"unresolvable": {
+					"description": "`%s` konnte keinem Ticket zugeordnet werden. Bitte verwende die Kanal ID / Erwähnung des Kanals, oder die Nummer.",
+					"title": "❌ Fehler"
+				}
+			}
+		},
+		"help": {
+			"description": "Liste die Befehle, auf die Du Zugriff hast",
+			"name": "Hilfe",
+			"response": {
+				"list": {
+					"description": "Die Befehle, auf die Du Zugriff hast, sind unten aufgeführt. Um ein Ticket zu erstellen, gebe **`/new`** ein.",
+					"fields": {
+						"commands": "Befehle"
+					},
+					"title": "❔ Hilfe"
+				}
+			}
+		},
+		"new": {
+			"description": "Erstelle ein neues Ticket",
+			"name": "neu",
+			"options": {
+				"topic": {
+					"description": "Das Thema des Tickets",
+					"name": "thema"
+				}
+			},
+			"request_topic": {
+				"description": "Bitte gebe in wenigen Worten kurz an, worum es bei diesem Ticket geht.",
+				"title": "⚠️ Ticketthema"
+			},
+			"response": {
+				"created": {
+					"description": "Dein Ticket wurde erstellt: %s.",
+					"title": "✅ Ticket erstellt"
+				},
+				"error": {
+					"title": "❌ Fehler"
+				},
+				"has_a_ticket": {
+					"description": "Bitte verwende Dein schon vorhandenes Ticket (<#%s>) oder schließe es, bevor Du ein neues erstellst.",
+					"title": "❌ Du hast bereits ein offenes Ticket"
+				},
+				"max_tickets": {
+					"description": "Bitte verwende `/close`, um nicht benötigte Tickets zu schließen.\n\n%s",
+					"title": "❌ Du hast bereits %d offene Tickets"
+				},
+				"no_categories": {
+					"description": "Ein Server Administrator muss zuerst eine Kategorie erstellen, bevor Du ein Ticket erstellen kannst.",
+					"title": "❌ Kann kein neues Ticket erstellen"
+				},
+				"select_category": {
+					"description": "Wähle die Kategorie aus, die für das Thema Deines Tickets am relevantesten ist.",
+					"title": "🔤 Bitte wähle eine Kategorie"
+				},
+				"select_category_timeout": {
+					"description": "Du hast zu lange gebraucht um eine Ticket Kategorie zu wählen.",
+					"title": "❌ Interaktionszeit abgelaufen"
+				}
+			}
+		},
+		"panel": {
+			"description": "Erstelle ein neues Ticket-Panel",
+			"name": "panel",
+			"options": {
+				"categories": {
+					"description": "Eine durch Kommas getrennte Liste von Kategorie-IDs",
+					"name": "kategorien"
+				},
+				"description": {
+					"description": "Die Beschreibung für die Panel-Nachricht",
+					"name": "beschreibung"
+				},
+				"image": {
+					"description": "Eine Bild-URL für die Panel-Nachricht",
+					"name": "bild"
+				},
+				"just_type": {
+					"description": "Ein \"just type\"-Panel erstellen?",
+					"name": "just_type"
+				},
+				"thumbnail": {
+					"description": "Eine Miniaturbild-URL für die Panel-Nachricht",
+					"name": "thumbnail"
+				},
+				"title": {
+					"description": "Der Titel für die Panel-Nachricht",
+					"name": "titel"
+				}
+			},
+			"response": {
+				"invalid_category": {
+					"description": "Eine oder mehrere der angegebenen Kategorie IDs sind nicht gültig.",
+					"title": "❌ Ungültige Kategorie"
+				},
+				"too_many_categories": {
+					"description": "Das Feld \"just type\" kann nur mit einer einzigen Kategorie verwendet werden.",
+					"title": "❌ Zu viele Kategorien"
+				}
+			}
+		},
+		"remove": {
+			"description": "Entferne einen Benutzer von einem Ticket",
+			"name": "entfernen",
+			"options": {
+				"member": {
+					"description": "Das Mitglied, das aus dem Ticket entfernt werden soll",
+					"name": "mitglied"
+				},
+				"ticket": {
+					"description": "Das Ticket, aus dem das Mitglied entfernt werden soll",
+					"name": "ticket"
+				}
+			},
+			"response": {
+				"no_member": {
+					"description": "Bitte nenne den Benutzer den Du entfernen möchtest.",
+					"title": "❌ Unbekannter Benutzer"
+				},
+				"no_permission": {
+					"description": "Du bist weder Ersteller dieses Tickets, noch Support-Mitglied; Du kannst keine Benutzer von diesem Ticket entfernen.",
+					"title": "❌ Unzureichende Berechtigung"
+				},
+				"not_a_ticket": {
+					"description": "Bitte führe en Befehl im Ticket-Kanal aus, oder erwähne diesen.",
+					"title": "❌ Das ist kein Ticket-Kanal"
+				},
+				"removed": {
+					"description": "%s wurde von %s entfernt.",
+					"title": "✅ Benutzer entfernt"
+				}
+			}
+		},
+		"settings": {
+			"description": "Konfiguriere Discord Tickets",
+			"name": "settings",
+			"options": {
+				"categories": {
+					"description": "Verwalte Deine Ticketkategorien",
+					"name": "kategorien",
+					"options": {
+						"create": {
+							"description": "Erstelle eine neue Kategorie",
+							"name": "erstellen",
+							"options": {
+								"name": {
+									"description": "Der Name der Kategorie",
+									"name": "name"
+								},
+								"roles": {
+									"description": "Eine durch Kommas getrennte Liste von Mitarbeiterrollen-IDs für diese Kategorie",
+									"name": "roles"
+								}
+							}
+						},
+						"delete": {
+							"description": "Lösche eine Kategorie",
+							"name": "delete",
+							"options": {
+								"id": {
+									"description": "Die ID der zu löschenden Kategorie",
+									"name": "id"
+								}
+							}
+						},
+						"edit": {
+							"description": "Nehme Änderungen an der Konfiguration einer Kategorie vor",
+							"name": "edit",
+							"options": {
+								"claiming": {
+									"description": "Ticketanspruch aktivieren?",
+									"name": "beanspruchen"
+								},
+								"id": {
+									"description": "Die ID der zu bearbeitenden Kategorie",
+									"name": "id"
+								},
+								"image": {
+									"description": "Eine Bild-URL",
+									"name": "bild"
+								},
+								"max_per_member": {
+									"description": "Die maximale Anzahl an Tickets, die ein Mitglied in dieser Kategorie haben kann",
+									"name": "max_per_member"
+								},
+								"name": {
+									"description": "Der Kategoriename",
+									"name": "name"
+								},
+								"name_format": {
+									"description": "Das Format des Ticketnamens",
+									"name": "name_format"
+								},
+								"opening_message": {
+									"description": "Der zu sendende Text, wenn ein Ticket geöffnet wird",
+									"name": "opening_message"
+								},
+								"opening_questions": {
+									"description": "Fragen, die gestellt werden müssen, wenn ein Ticket eröffnet wird.",
+									"name": "opening_questions"
+								},
+								"ping": {
+									"description": "Eine durch Kommas getrennte Liste von Rollen-IDs, die gepingt werden sollen",
+									"name": "ping"
+								},
+								"require_topic": {
+									"description": "Den Benutzer auffordern, das Thema des Tickets anzugeben?",
+									"name": "require_topic"
+								},
+								"roles": {
+									"description": "Eine durch Kommas getrennte Liste von Mitarbeiterrollen-IDs",
+									"name": "roles"
+								},
+								"survey": {
+									"description": "Die zu verwendende Umfrage",
+									"name": "survey"
+								}
+							}
+						},
+						"list": {
+							"description": "Kategorien auflisten",
+							"name": "list"
+						}
+					}
+				},
+				"set": {
+					"description": "Optionen festlegen",
+					"name": "set",
+					"options": {
+						"close_button": {
+							"description": "Schließen per Knopfdruck aktivieren?",
+							"name": "close_button"
+						},
+						"colour": {
+							"description": "Die Standardfarbe",
+							"name": "colour"
+						},
+						"error_colour": {
+							"description": "Die Fehlerfarbe",
+							"name": "error_colour"
+						},
+						"footer": {
+							"description": "Der eingebettete Fußzeilentext",
+							"name": "footer"
+						},
+						"locale": {
+							"description": "Das Gebietsschema (Sprache)",
+							"name": "gebietsschema"
+						},
+						"log_messages": {
+							"description": "Nachrichten von Tickets speichern?",
+							"name": "log_messages"
+						},
+						"success_colour": {
+							"description": "Die Erfolgsfarbe",
+							"name": "success_colour"
+						}
+					}
+				}
+			},
+			"response": {
+				"category_created": "✅ Die Ticketkategorie `%s` wurde erstellt",
+				"category_deleted": "✅ Die Ticketkategorie `%s` wurde gelöscht",
+				"category_does_not_exist": "❌ Es existiert keine Kategorie mit der angegebenen ID",
+				"category_list": "Ticketkategorien",
+				"category_updated": "✅ Die Ticketkategorie `%s` wurde aktualisiert",
+				"settings_updated": "✅ Die Einstellungen wurden aktualisiert"
+			}
+		},
+		"stats": {
+			"description": "Ticket Statistiken ansehen",
+			"fields": {
+				"messages": "Nachrichten",
+				"response_time": {
+					"minutes": "%s Minuten",
+					"title": "Durchschnittliche Reaktionszeit"
+				},
+				"tickets": "Tickets"
+			},
+			"name": "stats",
+			"response": {
+				"global": {
+					"description": "Statistiken von allen Servern auf denen dieser Bot läuft.",
+					"title": "📊 Globale Statistiken"
+				},
+				"guild": {
+					"description": "Statistiken von diesem Server. Die Daten sind für eine Stunde im Zwischenspeicher.",
+					"title": "📊 Statistiken von diesem Server"
+				}
+			}
+		},
+		"survey": {
+			"description": "Umfragen-Ergebnisse ansehen",
+			"name": "Umfrage",
+			"options": {
+				"survey": {
+					"description": "Der Name der Umfrage, deren Antworten angezeigt werden sollen",
+					"name": "Umfrage"
+				}
+			},
+			"response": {
+				"list": {
+					"title": "📃 Umfragen"
+				}
+			}
+		},
+		"tag": {
+			"description": "Verwende einen 'Tag' als Antwort",
+			"name": "tag",
+			"options": {
+				"tag": {
+					"description": "Der Name des zu verwendenden Tags",
+					"name": "tag"
+				}
+			},
+			"response": {
+				"error": "❌ Fehler",
+				"list": {
+					"title": "📃 Tag-Liste"
+				},
+				"missing": "Dieser Tag benötigt die folgenden Vorraussetzungen:\n%s",
+				"not_a_ticket": {
+					"description": "Dieses Tag kann nur innerhalb eines Ticketkanals verwendet werden, da es Ticketreferenzen verwendet.",
+					"title": "❌ Das ist kein Ticket-Kanal"
+				}
+			}
+		},
+		"topic": {
+			"description": "Änder das Anliegen Deines Tickets",
+			"name": "Thema",
+			"options": {
+				"new_topic": {
+					"description": "Das neue Thema des Tickets",
+					"name": "new_topic"
+				}
+			},
+			"response": {
+				"changed": {
+					"description": "Das Anliegen dieses Tickets wurde erfolgreich geändert.",
+					"title": "✅ Anliegen geändert"
+				},
+				"not_a_ticket": {
+					"description": "Bitte verwende diesen Befehl nur in einem Ticket-Kanal in dem Du das Anliegen ändern willst.",
+					"title": "❌ Das ist kein Ticket-Kanal"
+				}
+			}
+		}
+	},
+	"message_will_be_deleted_in": "Diese Nachricht wird in %d Sekunden gelöscht.",
+	"missing_permissions": {
+		"description": "Du hast nicht die benötigten Berechtigungen um diesen Befehl zu verwenden:\n%s",
+		"title": "❌ Fehler"
+	},
+	"panel": {
+		"create_ticket": "Ticket erstellen"
+	},
+	"ticket": {
+		"claim": "Beanspruchen",
+		"claimed": {
+			"description": "Dieses Ticket gehört jetzt %s.",
+			"title": "✅ Ticket beansprucht"
+		},
+		"close": "Schließen",
+		"closed": {
+			"description": "Dieses Ticket wurde geschlossen.\nDieser Kanal wird in 5 Sekunden gelöscht.",
+			"title": "✅ Ticket geschlossen"
+		},
+		"closed_by_member": {
+			"description": "Dieses Ticket wurde von %s geschlossen.\nDieser Kanal wird in 5 Sekunden gelöscht.",
+			"title": "✅ Ticket geschlossen"
+		},
+		"closed_by_member_with_reason": {
+			"description": "Dieses Ticket wurde von %s geschlossen: `%s`\nDieser Kanal wird in 5 Sekunden gelöscht.",
+			"title": "✅ Ticket geschlossen"
+		},
+		"closed_with_reason": {
+			"description": "Dieses Ticket wurde geschlossen: `%s`\nDieser Kanal wird in 5 Sekunden gelöscht.",
+			"title": "✅ Ticket geschlossen"
+		},
+		"member_added": {
+			"description": "%s wurde von %s hinzugefügt.",
+			"title": "Mitglied hinzugefügt"
+		},
+		"member_removed": {
+			"description": "%s wurde von %s entfernt.",
+			"title": "Benutzer entfernt"
+		},
+		"opening_message": {
+			"content": "%s\n%s hat ein neues Ticket erstellt",
+			"fields": {
+				"topic": "Anliegen"
+			}
+		},
+		"questions": "Bitte beantworte die folgenden Fragen:\n\n%s",
+		"released": {
+			"description": "%s hat ein neues Ticket veröffentlicht.",
+			"title": "✅ Ticket veröffentlicht"
+		},
+		"survey": {
+			"complete": {
+				"description": "Vielen Dank für Dein Feedback!",
+				"title": "✅ Danke"
+			},
+			"start": {
+				"buttons": {
+					"ignore": "Nein",
+					"start": "Umfrage starten"
+				},
+				"description": "Hey, %s. Würde es Dir etwas ausmachen, eine kurze %d-Fragenumfrage auszufüllen, bevor dieser Kanal gelöscht wird?",
+				"title": "❔ Feedback"
+			}
+		},
+		"unclaim": "Freigeben"
+	},
+	"updated_permissions": "✅ Slash-Befehlsberechtigungen aktualisiert"
+}

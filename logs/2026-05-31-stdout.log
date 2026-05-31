@@ -1,0 +1,330 @@
+
+    
+<-<-<================================================================================>->->
+    Logging by leekslazylogger v3.0.2 by eartharoid (leeks.js.org/logger)
+    Omnisys Tickets by Sgattix (Node v22.20.0 on 'Windows')
+    Sunday, 31st May 2026, 17:31 PM (Europe/Rome) -->
+    Time format: 'YYYY-MM-DD HH:mm:ss'
+<-<-<================================================================================>->->
+
+
+2026-05-31 17:31:07 [INFO] Mi sto connettendo al database MySQL...
+
+    
+<-<-<================================================================================>->->
+    Logging by leekslazylogger v3.0.2 by eartharoid (leeks.js.org/logger)
+    Omnisys Tickets by Sgattix (Node v22.20.0 on 'Windows')
+    Sunday, 31st May 2026, 17:33 PM (Europe/Rome) -->
+    Time format: 'YYYY-MM-DD HH:mm:ss'
+<-<-<================================================================================>->->
+
+
+2026-05-31 17:33:01 [INFO] Mi sto connettendo al database MySQL...
+
+    
+<-<-<================================================================================>->->
+    Logging by leekslazylogger v3.0.2 by eartharoid (leeks.js.org/logger)
+    Omnisys Tickets by Sgattix (Node v22.20.0 on 'Windows')
+    Sunday, 31st May 2026, 17:34 PM (Europe/Rome) -->
+    Time format: 'YYYY-MM-DD HH:mm:ss'
+<-<-<================================================================================>->->
+
+
+2026-05-31 17:34:02 [INFO] Mi sto connettendo al database MySQL...
+2026-05-31 17:34:02 [DEBUG] Executing (default): SELECT 1+1 AS result
+2026-05-31 17:34:02 [SUCCESS] Connesso al database!
+2026-05-31 17:34:02 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_guilds` (`blacklist` JSON, `close_button` TINYINT(1) DEFAULT false, `colour` VARCHAR(255) DEFAULT '#009999', `error_colour` VARCHAR(255) DEFAULT 'RED', `footer` VARCHAR(255) DEFAULT 'Omnisys - mc.omnicraft.it', `id` CHAR(19) NOT NULL , `locale` VARCHAR(255) DEFAULT 'en-GB', `log_messages` TINYINT(1) DEFAULT true, `success_colour` VARCHAR(255) DEFAULT 'GREEN', `tags` JSON, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, PRIMARY KEY (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:02 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_guilds`
+2026-05-31 17:34:03 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_categories` (`claiming` TINYINT(1) DEFAULT false, `guild` CHAR(19) NOT NULL, `id` CHAR(19) NOT NULL , `image` VARCHAR(255), `max_per_member` INTEGER DEFAULT 1, `name` VARCHAR(255) NOT NULL, `name_format` VARCHAR(255) NOT NULL DEFAULT 'ticket-{number}', `opening_message` TEXT, `opening_questions` JSON, `ping` JSON, `require_topic` TINYINT(1) DEFAULT false, `roles` JSON NOT NULL, `survey` VARCHAR(255), `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, `deletedAt` DATETIME, UNIQUE `name-guild` (`guild`, `name`), PRIMARY KEY (`id`), FOREIGN KEY (`guild`) REFERENCES `omnitickets_guilds` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:03 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_categories`
+2026-05-31 17:34:03 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_tickets` (`category` CHAR(19) NOT NULL, `claimed_by` CHAR(19), `closed_by` CHAR(19), `closed_reason` VARCHAR(255), `creator` CHAR(19) NOT NULL, `first_response` DATETIME, `guild` CHAR(19) NOT NULL, `id` CHAR(19) NOT NULL , `last_message` DATETIME, `number` INTEGER NOT NULL, `open` TINYINT(1) DEFAULT true, `opening_message` CHAR(19), `pinned_messages` JSON, `topic` TEXT, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, UNIQUE `number-guild` (`guild`, `number`), PRIMARY KEY (`id`), FOREIGN KEY (`category`) REFERENCES `omnitickets_categories` (`id`), FOREIGN KEY (`guild`) REFERENCES `omnitickets_guilds` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:03 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_tickets`
+2026-05-31 17:34:03 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_channel_entities` (`id` INTEGER NOT NULL auto_increment , `channel` CHAR(19) NOT NULL, `name` TEXT, `ticket` CHAR(19) NOT NULL, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, UNIQUE `channel-ticket` (`channel`, `ticket`), PRIMARY KEY (`id`), FOREIGN KEY (`ticket`) REFERENCES `omnitickets_tickets` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:03 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_channel_entities`
+2026-05-31 17:34:03 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_messages` (`author` CHAR(19) NOT NULL, `data` TEXT NOT NULL, `deleted` TINYINT(1) DEFAULT false, `edited` TINYINT(1) DEFAULT false, `id` CHAR(19) NOT NULL , `ticket` CHAR(19) NOT NULL, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, PRIMARY KEY (`id`), FOREIGN KEY (`ticket`) REFERENCES `omnitickets_tickets` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:03 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_messages`
+2026-05-31 17:34:03 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_panels` (`id` INTEGER NOT NULL auto_increment , `category` CHAR(19), `channel` CHAR(19) NOT NULL, `guild` CHAR(19) NOT NULL, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, PRIMARY KEY (`id`), FOREIGN KEY (`guild`) REFERENCES `omnitickets_guilds` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:04 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_panels`
+2026-05-31 17:34:04 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_role_entities` (`id` INTEGER NOT NULL auto_increment , `colour` CHAR(6) DEFAULT '7289DA', `name` TEXT, `role` CHAR(19) NOT NULL, `ticket` CHAR(19) NOT NULL, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, UNIQUE `role-ticket` (`role`, `ticket`), PRIMARY KEY (`id`), FOREIGN KEY (`ticket`) REFERENCES `omnitickets_tickets` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:04 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_role_entities`
+2026-05-31 17:34:04 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_surveys` (`id` INTEGER NOT NULL auto_increment , `guild` CHAR(19) NOT NULL, `name` VARCHAR(255) NOT NULL, `questions` JSON, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, UNIQUE `name-guild` (`guild`, `name`), PRIMARY KEY (`id`), FOREIGN KEY (`guild`) REFERENCES `omnitickets_guilds` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:04 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_surveys`
+2026-05-31 17:34:04 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_survey_responses` (`id` INTEGER NOT NULL auto_increment , `answers` JSON, `survey` INTEGER NOT NULL, `ticket` CHAR(19) NOT NULL, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, UNIQUE `survey-ticket` (`survey`, `ticket`), PRIMARY KEY (`id`), FOREIGN KEY (`survey`) REFERENCES `omnitickets_surveys` (`id`), FOREIGN KEY (`ticket`) REFERENCES `omnitickets_tickets` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:05 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_survey_responses`
+2026-05-31 17:34:05 [DEBUG] Executing (default): CREATE TABLE IF NOT EXISTS `omnitickets_user_entities` (`id` INTEGER NOT NULL auto_increment , `avatar` VARCHAR(255), `bot` TINYINT(1), `discriminator` VARCHAR(255), `display_name` TEXT, `role` CHAR(19) NOT NULL, `ticket` CHAR(19) NOT NULL, `user` CHAR(19) NOT NULL, `username` TEXT, `createdAt` DATETIME NOT NULL, `updatedAt` DATETIME NOT NULL, UNIQUE `user-ticket` (`ticket`, `user`), PRIMARY KEY (`id`), FOREIGN KEY (`role`) REFERENCES `omnitickets_role_entities` (`role`), FOREIGN KEY (`ticket`) REFERENCES `omnitickets_tickets` (`id`)) ENGINE=InnoDB;
+2026-05-31 17:34:05 [DEBUG] Executing (default): SHOW INDEX FROM `omnitickets_user_entities`
+2026-05-31 17:34:05 [INFO] Mi sto connettendo alle API di Discord...
+2026-05-31 17:34:07 [SUCCESS] Connesso a Discord come "Omnisys#4397"
+2026-05-31 17:34:07 [INFO] Loading commands
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "add"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "blacklist"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "close"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "help"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "new"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "panel"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "remove"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "settings"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "stats"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "survey"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "tag"
+2026-05-31 17:34:07 [INFO] (COMMANDS) Caricato il comando "topic"
+2026-05-31 17:34:07 [DEBUG] Executing (5fb8f2a2-11fa-4d6f-b4cd-2a071c96890f): START TRANSACTION;
+2026-05-31 17:34:07 [DEBUG] Executing (5fb8f2a2-11fa-4d6f-b4cd-2a071c96890f): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '804765013356707861';
+2026-05-31 17:34:07 [DEBUG] Executing (27ee13e0-f870-4bc5-a95e-4fe1f53774d9): START TRANSACTION;
+2026-05-31 17:34:07 [DEBUG] Executing (27ee13e0-f870-4bc5-a95e-4fe1f53774d9): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '823496923527774209';
+2026-05-31 17:34:07 [DEBUG] Executing (5fb8f2a2-11fa-4d6f-b4cd-2a071c96890f): INSERT INTO `omnitickets_guilds` (`blacklist`,`close_button`,`colour`,`error_colour`,`footer`,`id`,`locale`,`log_messages`,`success_colour`,`tags`,`createdAt`,`updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?);
+2026-05-31 17:34:07 [DEBUG] Executing (27ee13e0-f870-4bc5-a95e-4fe1f53774d9): INSERT INTO `omnitickets_guilds` (`blacklist`,`close_button`,`colour`,`error_colour`,`footer`,`id`,`locale`,`log_messages`,`success_colour`,`tags`,`createdAt`,`updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?);
+2026-05-31 17:34:07 [DEBUG] Executing (68151de0-a60f-4e41-ba1b-420ca5eb2064): START TRANSACTION;
+2026-05-31 17:34:07 [DEBUG] Executing (68151de0-a60f-4e41-ba1b-420ca5eb2064): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:34:07 [DEBUG] Executing (default): SELECT `id`, `guild`, `name`, `questions`, `createdAt`, `updatedAt` FROM `omnitickets_surveys` AS `Survey` WHERE `Survey`.`guild` = '804765013356707861';
+2026-05-31 17:34:07 [DEBUG] Executing (default): SELECT `id`, `guild`, `name`, `questions`, `createdAt`, `updatedAt` FROM `omnitickets_surveys` AS `Survey` WHERE `Survey`.`guild` = '823496923527774209';
+2026-05-31 17:34:07 [DEBUG] Executing (27ee13e0-f870-4bc5-a95e-4fe1f53774d9): COMMIT;
+2026-05-31 17:34:07 [DEBUG] Executing (5fb8f2a2-11fa-4d6f-b4cd-2a071c96890f): COMMIT;
+2026-05-31 17:34:07 [DEBUG] Executing (68151de0-a60f-4e41-ba1b-420ca5eb2064): INSERT INTO `omnitickets_guilds` (`blacklist`,`close_button`,`colour`,`error_colour`,`footer`,`id`,`locale`,`log_messages`,`success_colour`,`tags`,`createdAt`,`updatedAt`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?);
+2026-05-31 17:34:07 [DEBUG] Executing (default): SELECT `id`, `guild`, `name`, `questions`, `createdAt`, `updatedAt` FROM `omnitickets_surveys` AS `Survey` WHERE `Survey`.`guild` = '864079835684798484';
+2026-05-31 17:34:07 [DEBUG] Executing (68151de0-a60f-4e41-ba1b-420ca5eb2064): COMMIT;
+2026-05-31 17:34:07 [SUCCESS] Pubblicati 12 comandi a "Riccaz_Official || Community"
+2026-05-31 17:34:07 [SUCCESS] Pubblicati 12 comandi a "TEST"
+2026-05-31 17:34:07 [SUCCESS] Pubblicati 12 comandi a "Inutile Server"
+2026-05-31 17:34:07 [DEBUG] Executing (dbc44ca2-82f0-481c-bb03-252c4e24be46): START TRANSACTION;
+2026-05-31 17:34:07 [DEBUG] Executing (dbc44ca2-82f0-481c-bb03-252c4e24be46): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '804765013356707861';
+2026-05-31 17:34:07 [DEBUG] Executing (dbc44ca2-82f0-481c-bb03-252c4e24be46): COMMIT;
+2026-05-31 17:34:07 [DEBUG] Executing (default): SELECT `claiming`, `guild`, `id`, `image`, `max_per_member`, `name`, `name_format`, `opening_message`, `opening_questions`, `ping`, `require_topic`, `roles`, `survey`, `createdAt`, `updatedAt`, `deletedAt` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '804765013356707861');
+2026-05-31 17:34:07 [DEBUG] Permessi dei comandi per "Riccaz_Official || Community" [
+  { id: [32m'1510667687658000422'[39m, permissions: [] },
+  {
+    id: [32m'1510667687658000423'[39m,
+    permissions: [ { id: [32m'804765013356707861'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687658000424'[39m, permissions: [] },
+  { id: [32m'1510667687658000425'[39m, permissions: [] },
+  { id: [32m'1510667687658000426'[39m, permissions: [] },
+  {
+    id: [32m'1510667687658000427'[39m,
+    permissions: [ { id: [32m'804765013356707861'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687658000428'[39m, permissions: [] },
+  { id: [32m'1510667687658000429'[39m, permissions: [] },
+  {
+    id: [32m'1510667687658000430'[39m,
+    permissions: [ { id: [32m'804765013356707861'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  {
+    id: [32m'1510667687658000431'[39m,
+    permissions: [ { id: [32m'804765013356707861'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  {
+    id: [32m'1510667687787761754'[39m,
+    permissions: [ { id: [32m'804765013356707861'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687787761755'[39m, permissions: [] }
+]
+2026-05-31 17:34:08 [DEBUG] Executing (809a30e3-6767-4d28-9b73-68a7cc66b6dc): START TRANSACTION;
+2026-05-31 17:34:08 [DEBUG] Executing (809a30e3-6767-4d28-9b73-68a7cc66b6dc): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:34:08 [DEBUG] Executing (809a30e3-6767-4d28-9b73-68a7cc66b6dc): COMMIT;
+2026-05-31 17:34:08 [DEBUG] Executing (default): SELECT `claiming`, `guild`, `id`, `image`, `max_per_member`, `name`, `name_format`, `opening_message`, `opening_questions`, `ping`, `require_topic`, `roles`, `survey`, `createdAt`, `updatedAt`, `deletedAt` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '864079835684798484');
+2026-05-31 17:34:08 [DEBUG] Permessi dei comandi per "TEST" [
+  { id: [32m'1510667687771115581'[39m, permissions: [] },
+  {
+    id: [32m'1510667687771115582'[39m,
+    permissions: [ { id: [32m'864079835684798484'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687771115583'[39m, permissions: [] },
+  { id: [32m'1510667687771115584'[39m, permissions: [] },
+  { id: [32m'1510667687771115585'[39m, permissions: [] },
+  {
+    id: [32m'1510667687771115586'[39m,
+    permissions: [ { id: [32m'864079835684798484'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687771115587'[39m, permissions: [] },
+  { id: [32m'1510667687771115588'[39m, permissions: [] },
+  {
+    id: [32m'1510667687771115589'[39m,
+    permissions: [ { id: [32m'864079835684798484'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  {
+    id: [32m'1510667687771115590'[39m,
+    permissions: [ { id: [32m'864079835684798484'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  {
+    id: [32m'1510667687909658835'[39m,
+    permissions: [ { id: [32m'864079835684798484'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687909658836'[39m, permissions: [] }
+]
+2026-05-31 17:34:08 [DEBUG] Executing (a23691c6-d1c4-441e-8f31-a6111381ade5): START TRANSACTION;
+2026-05-31 17:34:08 [DEBUG] Executing (a23691c6-d1c4-441e-8f31-a6111381ade5): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '823496923527774209';
+2026-05-31 17:34:08 [DEBUG] Executing (a23691c6-d1c4-441e-8f31-a6111381ade5): COMMIT;
+2026-05-31 17:34:08 [DEBUG] Executing (default): SELECT `claiming`, `guild`, `id`, `image`, `max_per_member`, `name`, `name_format`, `opening_message`, `opening_questions`, `ping`, `require_topic`, `roles`, `survey`, `createdAt`, `updatedAt`, `deletedAt` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '823496923527774209');
+2026-05-31 17:34:08 [DEBUG] Permessi dei comandi per "Inutile Server" [
+  { id: [32m'1510667687481573467'[39m, permissions: [] },
+  {
+    id: [32m'1510667687481573468'[39m,
+    permissions: [ { id: [32m'823496923527774209'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687481573469'[39m, permissions: [] },
+  { id: [32m'1510667687481573470'[39m, permissions: [] },
+  { id: [32m'1510667687481573471'[39m, permissions: [] },
+  {
+    id: [32m'1510667687481573472'[39m,
+    permissions: [ { id: [32m'823496923527774209'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687481573473'[39m, permissions: [] },
+  { id: [32m'1510667687481573474'[39m, permissions: [] },
+  {
+    id: [32m'1510667687968374804'[39m,
+    permissions: [ { id: [32m'823496923527774209'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  {
+    id: [32m'1510667687968374805'[39m,
+    permissions: [ { id: [32m'823496923527774209'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  {
+    id: [32m'1510667687968374806'[39m,
+    permissions: [ { id: [32m'823496923527774209'[39m, permission: [33mfalse[39m, type: [32m'ROLE'[39m } ]
+  },
+  { id: [32m'1510667687968374807'[39m, permissions: [] }
+]
+2026-05-31 17:34:08 [DEBUG] Executing (default): SELECT count(*) AS `count` FROM `omnitickets_tickets` AS `Ticket`;
+2026-05-31 17:34:08 [DEBUG] Stats {
+  client: '875323094665953330',
+  guilds: 3,
+  members: 131,
+  tickets: 0,
+  version: '3.1.3'
+}
+2026-05-31 17:34:29 [DEBUG] FetchError: request to https://stats.discordtickets.app/v2 failed, reason: connect ETIMEDOUT 162.55.187.221:443
+    at ClientRequest.<anonymous> (H:\BACKUP\Backup 09 22\BOT DISCORD\Omnisys 2.0 - Tickets (Release)\node_modules\node-fetch\lib\index.js:1491:11)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:105:11)
+    at TLSSocket.socketErrorListener (node:_http_client:518:5)
+    at TLSSocket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+2026-05-31 17:34:32 [DEBUG] {
+  "type": "APPLICATION_COMMAND",
+  "id": "1510667791781335103",
+  "applicationId": "875323094665953330",
+  "channelId": "1065664007572291664",
+  "guildId": "864079835684798484",
+  "user": "581122431968739329",
+  "member": "581122431968739329",
+  "version": 1,
+  "memberPermissions": "18014398509481983",
+  "locale": "en-US",
+  "guildLocale": "en-US",
+  "commandId": "1510667687771115585",
+  "commandName": "new",
+  "deferred": false,
+  "replied": false,
+  "ephemeral": null
+}
+2026-05-31 17:34:32 [DEBUG] Executing (2798c166-eb54-46c2-8ac1-65e9a5bddf2b): START TRANSACTION;
+2026-05-31 17:34:32 [DEBUG] Executing (2798c166-eb54-46c2-8ac1-65e9a5bddf2b): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:34:32 [DEBUG] Executing (2798c166-eb54-46c2-8ac1-65e9a5bddf2b): COMMIT;
+2026-05-31 17:34:32 [DEBUG] Executing (f08dd4cc-b4d2-4fc9-8448-331a5f0448b5): START TRANSACTION;
+2026-05-31 17:34:32 [DEBUG] Executing (f08dd4cc-b4d2-4fc9-8448-331a5f0448b5): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:34:32 [DEBUG] Executing (f08dd4cc-b4d2-4fc9-8448-331a5f0448b5): COMMIT;
+2026-05-31 17:34:32 [INFO] (COMMANDS) Sto eseguendo il comando "new" (usato da sgattix#0)
+2026-05-31 17:34:32 [DEBUG] Executing (00a5c9d7-430f-45ca-bef6-6b9a1278eedd): START TRANSACTION;
+2026-05-31 17:34:32 [DEBUG] Executing (00a5c9d7-430f-45ca-bef6-6b9a1278eedd): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:34:32 [DEBUG] Executing (00a5c9d7-430f-45ca-bef6-6b9a1278eedd): COMMIT;
+2026-05-31 17:34:32 [DEBUG] Executing (default): SELECT count(*) AS `count` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '864079835684798484');
+2026-05-31 17:34:32 [DEBUG] Executing (default): SELECT `claiming`, `guild`, `id`, `image`, `max_per_member`, `name`, `name_format`, `opening_message`, `opening_questions`, `ping`, `require_topic`, `roles`, `survey`, `createdAt`, `updatedAt`, `deletedAt` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '864079835684798484');
+2026-05-31 17:34:33 [DEBUG] Executing (fb373dd7-2e1d-411c-952f-5c89e8664725): START TRANSACTION;
+2026-05-31 17:34:33 [DEBUG] Executing (fb373dd7-2e1d-411c-952f-5c89e8664725): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:34:33 [DEBUG] Executing (fb373dd7-2e1d-411c-952f-5c89e8664725): COMMIT;
+2026-05-31 17:34:33 [DEBUG] Executing (default): SELECT `category`, `claimed_by`, `closed_by`, `closed_reason`, `creator`, `first_response`, `guild`, `id`, `last_message`, `number`, `open`, `opening_message`, `pinned_messages`, `topic`, `createdAt`, `updatedAt` FROM `omnitickets_tickets` AS `Ticket` WHERE `Ticket`.`id` = '1065664007572291664';
+2026-05-31 17:35:05 [DEBUG] {
+  "type": "APPLICATION_COMMAND",
+  "id": "1510667927307817052",
+  "applicationId": "875323094665953330",
+  "channelId": "1065664007572291664",
+  "guildId": "864079835684798484",
+  "user": "581122431968739329",
+  "member": "581122431968739329",
+  "version": 1,
+  "memberPermissions": "18014398509481983",
+  "locale": "en-US",
+  "guildLocale": "en-US",
+  "commandId": "1510667687771115588",
+  "commandName": "settings",
+  "deferred": false,
+  "replied": false,
+  "ephemeral": null
+}
+2026-05-31 17:35:05 [DEBUG] Executing (37ca2160-4cc7-4966-84c5-7c7a9ad9f15c): START TRANSACTION;
+2026-05-31 17:35:05 [DEBUG] Executing (37ca2160-4cc7-4966-84c5-7c7a9ad9f15c): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:05 [DEBUG] Executing (37ca2160-4cc7-4966-84c5-7c7a9ad9f15c): COMMIT;
+2026-05-31 17:35:05 [DEBUG] Executing (40da79d2-6f56-4483-88a5-c2a7a826fcb4): START TRANSACTION;
+2026-05-31 17:35:05 [DEBUG] Executing (40da79d2-6f56-4483-88a5-c2a7a826fcb4): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:05 [DEBUG] Executing (40da79d2-6f56-4483-88a5-c2a7a826fcb4): COMMIT;
+2026-05-31 17:35:05 [INFO] (COMMANDS) Sto eseguendo il comando "settings" (usato da sgattix#0)
+2026-05-31 17:35:05 [DEBUG] Executing (bee30519-6300-4cc1-b746-d77846cdc3f2): START TRANSACTION;
+2026-05-31 17:35:05 [DEBUG] Executing (bee30519-6300-4cc1-b746-d77846cdc3f2): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:05 [DEBUG] Executing (bee30519-6300-4cc1-b746-d77846cdc3f2): COMMIT;
+2026-05-31 17:35:07 [DEBUG] Presence aggiornata: PLAYING con i ticket
+2026-05-31 17:35:20 [DEBUG] {
+  "type": "APPLICATION_COMMAND",
+  "id": "1510667992826904738",
+  "applicationId": "875323094665953330",
+  "channelId": "1065664007572291664",
+  "guildId": "864079835684798484",
+  "user": "581122431968739329",
+  "member": "581122431968739329",
+  "version": 1,
+  "memberPermissions": "18014398509481983",
+  "locale": "en-US",
+  "guildLocale": "en-US",
+  "commandId": "1510667687771115585",
+  "commandName": "new",
+  "deferred": false,
+  "replied": false,
+  "ephemeral": null
+}
+2026-05-31 17:35:20 [DEBUG] Executing (cc29c8e0-65d0-4084-a5c0-b300395db5a8): START TRANSACTION;
+2026-05-31 17:35:20 [DEBUG] Executing (cc29c8e0-65d0-4084-a5c0-b300395db5a8): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:20 [DEBUG] Executing (cc29c8e0-65d0-4084-a5c0-b300395db5a8): COMMIT;
+2026-05-31 17:35:20 [DEBUG] Executing (b9531212-45fe-4ad1-bb0b-8f509e26df25): START TRANSACTION;
+2026-05-31 17:35:20 [DEBUG] Executing (b9531212-45fe-4ad1-bb0b-8f509e26df25): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:20 [DEBUG] Executing (b9531212-45fe-4ad1-bb0b-8f509e26df25): COMMIT;
+2026-05-31 17:35:20 [INFO] (COMMANDS) Sto eseguendo il comando "new" (usato da sgattix#0)
+2026-05-31 17:35:20 [DEBUG] Executing (bef0dd34-12d0-44f8-8661-c97055ea20f6): START TRANSACTION;
+2026-05-31 17:35:20 [DEBUG] Executing (bef0dd34-12d0-44f8-8661-c97055ea20f6): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:20 [DEBUG] Executing (bef0dd34-12d0-44f8-8661-c97055ea20f6): COMMIT;
+2026-05-31 17:35:20 [DEBUG] Executing (default): SELECT count(*) AS `count` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '864079835684798484');
+2026-05-31 17:35:20 [DEBUG] Executing (default): SELECT `claiming`, `guild`, `id`, `image`, `max_per_member`, `name`, `name_format`, `opening_message`, `opening_questions`, `ping`, `require_topic`, `roles`, `survey`, `createdAt`, `updatedAt`, `deletedAt` FROM `omnitickets_categories` AS `Category` WHERE (`Category`.`deletedAt` IS NULL AND `Category`.`guild` = '864079835684798484');
+2026-05-31 17:35:21 [DEBUG] Executing (5a916d67-3f7d-4492-ab02-8f7f36ccd67b): START TRANSACTION;
+2026-05-31 17:35:21 [DEBUG] Executing (5a916d67-3f7d-4492-ab02-8f7f36ccd67b): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:21 [DEBUG] Executing (5a916d67-3f7d-4492-ab02-8f7f36ccd67b): COMMIT;
+2026-05-31 17:35:21 [DEBUG] Executing (default): SELECT `category`, `claimed_by`, `closed_by`, `closed_reason`, `creator`, `first_response`, `guild`, `id`, `last_message`, `number`, `open`, `opening_message`, `pinned_messages`, `topic`, `createdAt`, `updatedAt` FROM `omnitickets_tickets` AS `Ticket` WHERE `Ticket`.`id` = '1065664007572291664';
+2026-05-31 17:35:32 [DEBUG] {
+  "type": "APPLICATION_COMMAND",
+  "id": "1510668042189799559",
+  "applicationId": "875323094665953330",
+  "channelId": "1065664007572291664",
+  "guildId": "864079835684798484",
+  "user": "581122431968739329",
+  "member": "581122431968739329",
+  "version": 1,
+  "memberPermissions": "18014398509481983",
+  "locale": "en-US",
+  "guildLocale": "en-US",
+  "commandId": "1510667687771115588",
+  "commandName": "settings",
+  "deferred": false,
+  "replied": false,
+  "ephemeral": null
+}
+2026-05-31 17:35:32 [DEBUG] Executing (e1b60565-730a-460e-a255-d38f1c9c1248): START TRANSACTION;
+2026-05-31 17:35:32 [DEBUG] Executing (e1b60565-730a-460e-a255-d38f1c9c1248): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:32 [DEBUG] Executing (e1b60565-730a-460e-a255-d38f1c9c1248): COMMIT;
+2026-05-31 17:35:32 [DEBUG] Executing (8945a36d-e99d-4578-aefb-65f8d490b498): START TRANSACTION;
+2026-05-31 17:35:32 [DEBUG] Executing (8945a36d-e99d-4578-aefb-65f8d490b498): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:32 [DEBUG] Executing (8945a36d-e99d-4578-aefb-65f8d490b498): COMMIT;
+2026-05-31 17:35:32 [INFO] (COMMANDS) Sto eseguendo il comando "settings" (usato da sgattix#0)
+2026-05-31 17:35:32 [DEBUG] Executing (49c54e85-f415-4df1-9cbb-28d1d4c1895d): START TRANSACTION;
+2026-05-31 17:35:32 [DEBUG] Executing (49c54e85-f415-4df1-9cbb-28d1d4c1895d): SELECT `blacklist`, `close_button`, `colour`, `error_colour`, `footer`, `id`, `locale`, `log_messages`, `success_colour`, `tags`, `createdAt`, `updatedAt` FROM `omnitickets_guilds` AS `Guild` WHERE `Guild`.`id` = '864079835684798484';
+2026-05-31 17:35:32 [DEBUG] Executing (49c54e85-f415-4df1-9cbb-28d1d4c1895d): COMMIT;
+2026-05-31 17:36:07 [DEBUG] Presence aggiornata: LISTENING /new
